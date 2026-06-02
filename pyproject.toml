@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "knunu-bkx-reinterpretation"
+version = "0.1.0"
+description = "Utilities for fitting the serialized BKX SM model."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy",
+    "pyhf[minuit]==0.7.6",
+    "redistpy==1.0.4",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/knunu_bkx"]
+
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+[tool.pixi.dependencies]
+python = "3.14.*"
+
+[tool.pixi.pypi-dependencies]
+knunu-bkx-reinterpretation = { path = ".", editable = true }
+
+[tool.pixi.tasks]
+fit = "python scripts/fit.py"

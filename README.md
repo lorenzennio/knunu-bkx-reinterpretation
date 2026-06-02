@@ -31,7 +31,7 @@ pixi install
 
 ## Fitting
 
-Run both fits:
+Run all fits:
 
 ```bash
 python scripts/fit.py
@@ -50,9 +50,16 @@ python scripts/fit.py --width 0.1
 python scripts/fit.py --width 0.5
 ```
 
+Run only the SM-only hypothesis, fixing the BKX contribution to zero:
+
+```bash
+python scripts/fit.py --sm-only
+```
+
 Outputs are written to:
 
 ```text
 results/best_fit/best_fit_01.json
 results/best_fit/best_fit_05.json
+results/best_fit/best_fit_sm.json
 ```

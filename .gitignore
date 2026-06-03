@@ -12,4 +12,5 @@ results/best_fit/*.json
 
 samples/
 figures/
+plots/
 logs/

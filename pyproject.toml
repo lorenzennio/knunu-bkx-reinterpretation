@@ -9,9 +9,13 @@ description = "Utilities for fitting the serialized BKX SM model."
 readme = "README.md"
 requires-python = ">=3.9"
 dependencies = [
+    "arviz==0.17.0",
+    "corner",
+    "matplotlib",
     "numpy",
     "pyhf[minuit]==0.7.6",
-    "redistpy==1.0.4",
+    "redistpy==1.0.5",
+    "scipy",
 ]
 
 [tool.hatch.build.targets.wheel]
@@ -29,3 +33,4 @@ knunu-bkx-reinterpretation = { path = ".", editable = true }
 
 [tool.pixi.tasks]
 fit = "python scripts/fit.py"
+plot-samples = "python scripts/plot_samples.py"

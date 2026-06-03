@@ -63,3 +63,31 @@ results/best_fit/best_fit_01.json
 results/best_fit/best_fit_05.json
 results/best_fit/best_fit_sm.json
 ```
+
+## Posterior Samples
+
+Reproduce the two-width posterior sample plot from the copied ArviZ JSON files:
+
+```bash
+python scripts/plot_samples.py
+```
+
+With pixi:
+
+```bash
+pixi run plot-samples
+```
+
+The script reads:
+
+```text
+results/samples/post_data_sm01.json
+results/samples/post_data_sm05.json
+results/samples/MAP_sm01.json
+```
+
+and writes:
+
+```text
+plots/362fb-dm-SM_two_widths.pdf
+```

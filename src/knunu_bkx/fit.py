@@ -2,12 +2,41 @@ import json
 import logging
 from pathlib import Path
 
+import numpy as np
 import pyhf
 
 from .model import load_model, width_token
 
 
 log = logging.getLogger(__name__)
+
+
+def best_fit_by_parameter(best_fit, parameter_names):
+    best_fit = np.asarray(best_fit)
+    parameter_names = list(parameter_names)
+
+    if best_fit.shape[0] != len(parameter_names):
+        raise ValueError(
+            f"Best-fit result has {best_fit.shape[0]} entries, "
+            f"but model has {len(parameter_names)} parameters"
+        )
+
+    if best_fit.ndim == 1:
+        return {
+            name: {"value": float(value)}
+            for name, value in zip(parameter_names, best_fit)
+        }
+
+    if best_fit.ndim == 2 and best_fit.shape[1] == 2:
+        return {
+            name: {
+                "value": float(value),
+                "uncertainty": float(uncertainty),
+            }
+            for name, (value, uncertainty) in zip(parameter_names, best_fit)
+        }
+
+    raise ValueError(f"Unsupported best-fit result shape: {best_fit.shape}")
 
 
 def fit_model(model, data, verbose_minuit=False):
@@ -25,8 +54,10 @@ def fit_model(model, data, verbose_minuit=False):
     )
 
     corr = getattr(result, "corr", None)
+    parameter_names = model.config.par_names
     return {
-        "best_fit": best_fit.tolist(),
+        "best_fit": best_fit_by_parameter(best_fit, parameter_names),
+        "parameter_order": list(parameter_names),
         "twice_nll": float(twice_nll),
         "correlation_matrix": corr.tolist() if corr is not None else None,
     }
@@ -50,4 +81,3 @@ def fit_width(model_path, width, output_dir, verbose_minuit=False):
         json.dump(results, handle, indent=4)
 
     return output_path
-
